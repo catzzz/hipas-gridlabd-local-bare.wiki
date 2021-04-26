@@ -1,38 +1,19 @@
-The following workflow is an example for an ICA use-case.
-1. Create branch for a feature from the head use_case branch. This only needs to be done once per feature.
+The validation guide is intended for GridLAB-D developers of validation test models.
 
-|Command|Result|
-|------|-----|
-|`git checkout use_case/integration_capacity`|Switches to ICA branch|
-|`git pull origin use_case/integration_capacity`|Updates ICA branch|
-|`git checkout -b use_case/integration_capacity_feature_name use_case/integration_capacity`|Creates a feature branch off of the ICA branch|
+# Autotesting
 
+GridLAB-D employs an integrated automatic testing procedure that can be dispatched using the `--validate` command line option.  The validation process scans the current folder and all subfolders for folders named `autotest`.  Within each `autotest/` folder, it searches for files name `test_*.glm`, creates a folder using the basename of the GLM file, copies the GLM file into the folder, and starts a GridLAB-D simulation.  During the simulation all output is collected in redirection files named `gridlabd.*`.  
 
-2. Before beginning work, make sure that your branch and your files are up to date. This should be done every time you work on the feature.
+Depending on the name of the model, the validation process will consider different outcome.  If the basename includes the pattern `_err`, then the test is expected to fail with a non-zero exit code.  If it does not fail, that is considered a validation failure.  If the basename includes the pattern `_exc`, then the test is expected to result in an exception.  If the basename includes the pattern `_opt`, then the result of the test is ignored.  Otherwise, the test is expected to succeed.
 
-|Command|Result|
-|------|-----|
-|`git pull origin use_case/integration_capacity`|Updates ICA branch|
-|`git pull origin use_case/integration_capacity_feature_name`|Updates feature branch|
-|`git checkout use_case/integration_capacity_feature_name`|Switches to feature branch|
-|`git merge use_case/integration_capacity use_case/integration_capacity_feature_name`| Updates changes from head branch into feature branch|	
+When all the autotests found have completed, a summary of the validation process is displayed.
 
+# Parallelism
 
-3. Commit changes and push. This should be done every time you make changes to the script.
+Validation can be run using multiple processor by using the `--threadcount` or `-T` command line option.  For example, use the command `gridlabd -T 2 --validate` to use two processors while running validation.  If you want to use all the available processors use `-T 0`.  You cannot specify more parallelism that you have available processors.
 
-|Command|Result|
-|------|-----|
-|`git commit -m “message”`|Commits changes with a note|
-|`git push origin use_case/integration_capacity_feature_name`|Pushes changed file to the feature branch|
+You can track the progress of validation using the `--pcontrol` or `--pstatus` command line options.
 
+# Assertions
 
-4. Stage a draft pull request on GitHub. Make sure it’s staged for use_case/integration_capacity, _**not for master or develop**_. This should be done at the first commit to the feature branch.
-
-5. Once finished with feature implementation, mark pull request as “Ready for review” and tag reviewers. This should be done _**only**_ when a feature is completed, functional and ready for review by the team.
-
-6. Reviewers will review the PR in the GitHub UI for code differences and commits that were made. 
-
-7. Reviewers will run tests in feature branch to verify that feature is working locally.
-
-8. Once compatibility and functionality of new feature is confirmed, reviewer will use GitHub UI to “Squash and Merge” the PR.
-
+Most tests should implement at least one `assert` object to verify the outcome of the test.  Alternative, an `#on_exit` script, a `script on_term`, or a python `on_term` event handler can be used to verify the outcome of a test.  

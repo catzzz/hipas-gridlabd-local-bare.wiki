@@ -1,6 +1,6 @@
 ***
 
-`hipas/gridlabd` is currently a fork of `slacgismo/gridlabd`
+NOTE (4/25/2021): `hipas/gridlabd` is currently a fork of `slacgismo/gridlabd`
 
 ***
 

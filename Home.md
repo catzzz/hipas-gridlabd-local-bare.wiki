@@ -32,7 +32,7 @@ If you are looking for documentation for the PNNL versions of GridLAB-D, please 
 
   - Pull Requests to `develop` may be retargeted for `minor` or `major` by the project managers.
 
-3. You may view the [Pull Requests](https://github.com/slacgismo/gridlabd/pulls) to determine the status of a branch. All branches are automatically validated using [CircleCI](https://circleci.com/) and you may monitor validation progress at the [CircleCI GridLAB-D Workflow](https://circleci.com/gh/slacgismo/workflows/gridlabd) or by viewing the status of the Pull Request. You may submit your Pull Request for review when it passes validation.
+3. You may view the [Pull Requests](https://github.com/slacgismo/gridlabd/pulls) to determine the status of a branch. All branches are automatically validated using GitHub Actions and you may monitor validation progress at the [HiPAS GitHub Actions page](https://github.com/hipas/gridlabd/actions) or by viewing the status of the Pull Request. You may submit your Pull Request for review when it passes validation.
 
 4. The `master` and `develop` branches are automatically built on [Docker Hub](https://hub.docker.com/). The resulting containers are stored in the [GridLAB-D docker repositories](http://docker.gridlabd.us/). See [[Docker images]] for a list of the latest images for each major release.
 

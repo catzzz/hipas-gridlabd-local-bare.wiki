@@ -1,8 +1,10 @@
 # Development Workflow
 
-1. Make a new feature branch using a name starting with `develop-<name>`. This name format is required for docker to validate the branch when commits are pushed.
+1. Fork this repository to your desired GitHub account.
 
-2. Create a "Draft" pull request for the new feature branch to `develop`.  Assign the pull request to yourself, set the tags, and project.
+2. Make a new feature branch from the `develop branch` on your forked repository. 
+
+2. Create a "Draft" pull request for the new feature branch to hipas/gridlabd `develop`.  Assign the pull request to yourself, set the tags, and project.
 
 3. When the work is complete and the pull request validation on CircleCI and Docker returns true, set the pull request to "Ready for Review" and assign a reviewer.
 

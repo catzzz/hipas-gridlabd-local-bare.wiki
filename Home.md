@@ -22,7 +22,9 @@ If you are looking for documentation for the PNNL versions of GridLAB-D, please 
 
   - The `major` branch is used for pull requests that are to be deployed to master with the next major update, e.g., `n.x.y -> (n+1).0.0`. Major updates are intended for significant new capabilities that are incompatible with the existing version.  Removal of deprecated capabilities is permitted in a major update provide the capability has been deprecated for at least one minor update.
 
-2. If you would like to make contributions to hipas/gridlabd, please fork this repository. Please be sure to create your feature branches from the `develop` branch. When ready to submit your code to the hipas/gridlabd repository, create a pull request from your feature branch to hipas/develop. We will not approve pull requests directed to the `master` branch. Pull Requests must include a list of code, documentation, and validation changes. 
+2. If you would like to make contributions to hipas/gridlabd, please fork this repository. 
+
+Please be sure to create your feature branches from the `develop` branch. When ready to submit your code to the hipas/gridlabd repository, create a pull request from your feature branch to hipas/develop. We will not approve pull requests directed to the `master` branch. Pull Requests must include a list of code, documentation, and validation changes. 
 
   - Code changes should be delivered using the current [[Coding guide]].
 

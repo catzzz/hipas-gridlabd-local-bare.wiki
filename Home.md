@@ -80,7 +80,7 @@ bash$ cd gridlabd
 If you plan to make changes to the code, fork the hipas/gridlabd repository to your GitHub account. See [GitHub documetation](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) on how to fork a repository. You will then need to clone your repo to access the code locally, and then create your feature branch from the develop branch.
 
 ~~~
-bash$ git clone https://github.com/<YOUR-GITHUB-ACCOUNT/gridlabd
+bash$ git clone https://github.com/<YOUR-GITHUB-ACCOUNT>/gridlabd
 bash$ git checkout -b develop-new-branch develop
 ~~~
 

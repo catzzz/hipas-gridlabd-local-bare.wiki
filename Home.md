@@ -22,7 +22,7 @@ If you are looking for documentation for the PNNL versions of GridLAB-D, please 
 
   - The `major` branch is used for pull requests that are to be deployed to master with the next major update, e.g., `n.x.y -> (n+1).0.0`. Major updates are intended for significant new capabilities that are incompatible with the existing version.  Removal of deprecated capabilities is permitted in a major update provide the capability has been deprecated for at least one minor update.
 
-2. Please make all changes in new or existing `develop-*` branches and submit a new Draft pull request to `develop`. Pull Requests must include a list of code, documentation, and validation changes. 
+2. If you would like to make contributions to hipas/gridlabd, please fork this repository. Please be sure to create your feature branches from the `develop` branch. When ready to submit your code to the hipas/gridlabd repository, create a pull request from your feature branch to hipas/develop. We will not approve pull requests directed to the `master` branch. Pull Requests must include a list of code, documentation, and validation changes. 
 
   - Code changes should be delivered using the current [[Coding guide]].
 
@@ -36,7 +36,7 @@ If you are looking for documentation for the PNNL versions of GridLAB-D, please 
 
 4. The `master` and `develop` branches are automatically built on [Docker Hub](https://hub.docker.com/). The resulting containers are stored in the [GridLAB-D docker repositories](http://docker.gridlabd.us/). See [[Docker images]] for a list of the latest images for each major release.
 
-5. Only the project administrators may tag master commits. These will by automatically tagged in Docker Hub at that time. [[Docker images]] are named after major power plants.
+5. Only the project administrators may tag master commits. These will be automatically tagged in Docker Hub at that time. [[Docker images]] are named after major power plants.
 
 For additional details on workflows, see [[Workflows]].
 
@@ -75,10 +75,11 @@ bash$ git clone http://source.gridlabd.us/ -b develop gridlabd
 bash$ cd gridlabd
 ~~~
 
-If you plan to make changes to the code, creating a new branch is strongly advised, as the `develop` branch is protected:
+If you plan to make changes to the code, fork the hipas/gridlabd repository to your GitHub account. See [GitHub documetation](https://docs.github.com/en/github/getting-started-with-github/fork-a-repo) on how to fork a repository. You will then need to clone your repo to access the code locally, and then create your feature branch from the develop branch.
 
 ~~~
-bash$ git checkout -b develop-new-branch
+bash$ git clone https://github.com/<YOUR-GITHUB-ACCOUNT/gridlabd
+bash$ git checkout -b develop-new-branch develop
 ~~~
 
 after which you can safely make your changes.

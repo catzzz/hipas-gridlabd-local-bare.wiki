@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ***
 
 NOTICE (4/25/2021): `hipas/gridlabd` is currently a fork of `slacgismo/gridlabd`
@@ -109,3 +110,6 @@ The `develop` version can manage multiple versions of HiPAS GridLAB-D on the sam
 ~~~
 bash$ gridlabd version help
 ~~~
+=======
+Welcome to the hipas-gridlabd-localclone wiki!
+>>>>>>> 0ff695675b350c59633a33af0fca2a757fce3bc0
